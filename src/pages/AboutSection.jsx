@@ -74,7 +74,7 @@ const About = (about) => {
 }
 
 const AboutCardContent = ({ content }) => {
-  const current = content.timeline.includes("now");
+  const current = content.timeline?.includes("now");
   return (
     <div className="about-info-group p-2 border-[0.2367px] flex items-start lg:p-4 rounded-lg transition-all ease-out text-zinc-200 text-base sm:p-2 group">
       <div className="min-w-fit text-2xl mt-5">{content.icon}</div>

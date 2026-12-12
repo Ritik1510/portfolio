@@ -1,5 +1,5 @@
 import Skills from "./Skills.jsx";
-import asmsProjectBG from "../Assets/asms-profile-image.webp";
+import asmsProjectBG from "../Assets/asms-profile-image_.png";
 import AppleIntelligenceBG from "../Assets/appleanimation.webp";
 import { BsGithub } from "react-icons/bs";
 
@@ -8,8 +8,8 @@ const Projects = [
     title:
       "Apartments & Society Management Software",
     image: asmsProjectBG,
-    link: "#",
-    timeline: "Jan `22 - now",
+    link: "https://admin.thinkwithoutlimits.com",
+    repoUrl: "https://github.com/moder-emissary-org/be-me",
     Description:
       "'Apartments & Society Management Software' is a web application designed to streamline the management of residential communities, providing tools for residents and administrators to enhance communication, maintenance, and overall living experience.",
     repository: "https://public-fe-me.vercel.app/",
@@ -30,7 +30,7 @@ const Projects = [
     title: "WEB SOCKET BASED PROJECT",
     image: AppleIntelligenceBG,
     link: "#",
-    timeline: "Jan `22 - now",
+    repoUrl: "https://github.com/ritik1510/client-w3t",
     Description:
       "Animation requested by the server, rendered on the client side using web sockets for real-time communication.",
     repository: "https://client-assignment-web3task.vercel.app/",

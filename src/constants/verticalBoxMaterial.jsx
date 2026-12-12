@@ -60,6 +60,7 @@ export const profileData = {
 
 export const resumeData = {
   resumeImage: resumeImage,
+  driveFileId: "1AGxGHJTT6s6gHtVEhgiGPOFPHiFKheHl",
   fileName: "Ritik_Kumar_Resume.pdf",
   type: "PDF Document",
   meta: [
@@ -69,7 +70,7 @@ export const resumeData = {
     { label: "Modified", value: "June 10, 2024" },
     {
       label: "Online",
-      value: "https://drive.google.com/file/d/1DS6zv2g01i4grxipdObVvHsXmcho2oZB/view?usp=sharing",
+      value: "https://drive.google.com/file/d/1AGxGHJTT6s6gHtVEhgiGPOFPHiFKheHl/view?usp=sharing",
       isLink: true
     }
   ]

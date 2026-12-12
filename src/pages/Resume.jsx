@@ -1,9 +1,18 @@
+import { useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { resumeData } from "../constants/verticalBoxMaterial.jsx";
 import { bottomToTop } from "../Animations/bottomToTop.js";
 
 function Resume() {
-  const { resumeImage, fileName, type, meta } = resumeData;
+  const { resumeImage, driveFileId, fileName, type, meta } = resumeData;
+  const [previewFailed, setPreviewFailed] = useState(false);
+
+  const previewUrl = driveFileId
+    ? `https://drive.google.com/file/d/${driveFileId}/preview`
+    : null;
+
+  const showIframe = previewUrl && !previewFailed;
+
   useGSAP(() => {
     bottomToTop({
       targets: "#id-resume-wrapper > *"
@@ -16,12 +25,20 @@ function Resume() {
         id="id-resume-wrapper"
         className="resume-wrapper flex flex-col
         gap-1 h-full w-full">
-        <div className="resume-image-holder mx-auto">
-          {resumeImage ? (
+        <div className="resume-preview-holder mx-auto w-full h-[70vh] max-w-full">
+          {showIframe ? (
+            <iframe
+              src={previewUrl}
+              className="w-full h-full border-0 rounded-md"
+              title="Resume Preview"
+              onError={() => setPreviewFailed(true)}
+            />
+          ) : resumeImage ? (
             <img
               src={resumeImage}
               alt="Resume Preview"
-              className="block max-h-[70vh] max-w-[100%]" />
+              className="block max-h-[70vh] max-w-full mx-auto rounded-md"
+            />
           ) : (
             <div className="resume-placeholder">No Preview</div>
           )}

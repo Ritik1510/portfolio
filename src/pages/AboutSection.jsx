@@ -74,20 +74,13 @@ const About = (about) => {
 }
 
 const AboutCardContent = ({ content }) => {
-  const current = content.timeline.includes("now");
   return (
-    <div className="about-info-group p-2 border-[0.2367px] flex items-start lg:p-4 rounded-lg transition-all ease-out text-zinc-200 text-base sm:p-2 group">
+    <div className="about-info-group group flex items-start rounded-xl border border-white/15 bg-[#170904]/75 p-2 text-base text-zinc-200 shadow-[0_12px_36px_rgba(0,0,0,0.14)] backdrop-blur-xl transition-all ease-out hover:border-white/30 hover:bg-[#170904]/85 sm:p-2 lg:p-4">
       <div className="min-w-fit text-2xl mt-5">{content.icon}</div>
       <div className="flex flex-col pl-3 gap-1">
         <span>
           <span className="">
             {content.timeline}
-            {current && (
-              <span className="flex absolute h-3 w-3 top-1/2 right-0 -mt-1.5 -mr-5 items-center justify-center">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
-              </span>
-            )}
           </span>
         </span>
         <div className="flex items-center">

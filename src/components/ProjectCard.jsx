@@ -1,94 +1,50 @@
-import { useGSAP } from '@gsap/react';
-import { bottomToTop } from "../Animations/bottomToTop.js";
-import { IoEarthOutline } from "react-icons/io5";
-
-export default function ProjectCard({ project, highlight = false }) {
-  const repositoryLink = {
-    label: highlight ? "Repository" : "",
-    icon: <IoEarthOutline />,
-    url: project.repository,
-  };
-
-  useGSAP(() => {
-    bottomToTop({
-      targets: "#id-card-wrapper"
-    })
-  }, []);
+export default function ProjectCard({ project, isSelected, onSelect }) {
+  const isOngoing = /now|progress|ongoing/i.test(project.timeline ?? "");
 
   return (
-    <>
-      <div id="id-card-wrapper" className="card-wrapper card-settings card-padding 
-      gap-[0.8563px] flex flex-col justify-around mx-auto group">
-        {/* image */}
-        <div className="card-image-box">
-          <img src={project.image} alt={project.title} className="card-image" />
-        </div>
-
-        <div className="card-heading rounded-sm w-full">
-          <span className="text-lg leading-tight group-hover:text-primary-dark">
-            {project.title}
+    <button
+      type="button"
+      aria-pressed={isSelected}
+      onClick={onSelect}
+      className={`group grid h-56 min-w-0 shrink-0 grid-cols-1 grid-rows-[5.5rem_minmax(0,1fr)] overflow-hidden rounded-xl border text-left shadow-[0_12px_36px_rgba(0,0,0,0.16)] backdrop-blur-md transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e99a66] md:h-36 md:grid-cols-[6rem_minmax(0,1fr)] md:grid-rows-1 xl:h-36 ${
+        isSelected
+          ? "border-[#e99a66]/60 bg-[#170904]/90"
+          : "border-white/15 bg-white/[0.035] hover:border-white/30 hover:bg-white/[0.07]"
+      }`}
+    >
+      <span className="flex h-full w-full items-center justify-center overflow-hidden bg-white/5 md:h-24 md:w-24 mt-5">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt=""
+            className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        ) : (
+          <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#56392a] to-[#21130e] font-serif text-2xl tracking-[0.16em] text-white/80">
+            TWL
           </span>
-        </div>
+        )}
+      </span>
 
-        <div className="flex justify-between items-center w-full">
-          {/* timeline */}
-          <div className="card-link-box">
-            <span className="relative inline-flex">
-              <span className="text-sm">{project.timeline}</span>
-              {project.timeline.includes("now") && (
-                <span className="flex absolute h-3 w-3 top-1/2 right-0 -mt-1.5 -mr-5 items-center justify-center">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500" />
-                </span>
-              )}
-            </span>
-          </div>
-
-          {/* optional links */}
-          <div className="card-optional-links-wrapper flex">
-            {(project.repository
-              ? [repositoryLink, ...project.otherLinks]
-              : project.otherLinks
-            ).map((link) => (
-              <a
-                key={link.url}
-                className="flex text-xl gap-2 transition-all ease-out hover:text-[rgba(233,154,102,0.957)]"
-                href={link.url || "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {link.icon}
-                {link.label && (
-                  <span className="uppercase hidden lg:block text-sm transition-all ease-out tracking-wider">
-                    {link.label}
-                  </span>
-                )}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Description */}
-        <div className="card-description-box overflow-y-auto">
-          <p className="leading-relaxed text-sm">{project.Description}</p>
-        </div>
-
-        {/* tags */}
-        <div className="tags-link-btn-wrapper">
-          {project.tags.map((tag) => (
-            <a
+      <span className="flex min-h-0 min-w-0 flex-col gap-2 overflow-hidden p-3">
+        <span className="flex items-center gap-2 text-[0.62rem] uppercase tracking-[0.13em] text-[#f4eee9]/55">
+          {project.timeline}
+          {isOngoing && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,0.12)]" />}
+        </span>
+        <span className="line-clamp-2 text-sm font-semibold leading-snug text-white transition-colors group-hover:text-[#e99a66] sm:text-base">
+          {project.title}
+        </span>
+        <span className="mt-auto flex flex-wrap gap-1.5">
+          {(project.tags ?? []).slice(0, 3).map((tag) => (
+            <span
               key={tag.name}
-              href={tag.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tags-link-btn"
+              className="rounded-full border border-white/10 bg-white/[0.035] px-2 py-0.5 text-[0.58rem] leading-tight text-[#f4eee9]/65"
             >
-              {tag.icon}
-              <span className="text-xs tracking-wide">{tag.name}</span>
-            </a>
+              {tag.name}
+            </span>
           ))}
-        </div>
-      </div>
-    </>
+        </span>
+      </span>
+    </button>
   );
 }

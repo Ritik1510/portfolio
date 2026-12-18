@@ -75,7 +75,7 @@ const About = (about) => {
 
 const AboutCardContent = ({ content }) => {
   return (
-    <div className="about-info-group p-2 border-[0.2367px] flex items-start lg:p-4 rounded-lg transition-all ease-out text-zinc-200 text-base sm:p-2 group">
+    <div className="about-info-group group flex items-start rounded-xl border border-white/15 bg-[#170904]/75 p-2 text-base text-zinc-200 shadow-[0_12px_36px_rgba(0,0,0,0.14)] backdrop-blur-xl transition-all ease-out hover:border-white/30 hover:bg-[#170904]/85 sm:p-2 lg:p-4">
       <div className="min-w-fit text-2xl mt-5">{content.icon}</div>
       <div className="flex flex-col pl-3 gap-1">
         <span>

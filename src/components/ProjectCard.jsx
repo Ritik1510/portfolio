@@ -12,7 +12,7 @@ export default function ProjectCard({ project, isSelected, onSelect }) {
           : "border-white/15 bg-white/[0.035] hover:border-white/30 hover:bg-white/[0.07]"
       }`}
     >
-      <span className="flex h-full w-full items-center justify-center overflow-hidden bg-white/5 md:h-24 md:w-24 mt-5">
+      <span className="flex h-full w-full items-center justify-center overflow-hidden bg-white/5 md:h-24 md:w-24">
         {project.image ? (
           <img
             src={project.image}

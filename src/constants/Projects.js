@@ -2,10 +2,15 @@ import Skills from "./Skills.jsx";
 import asmsProjectBG from "../Assets/asms-profile-image_.png";
 import AppleIntelligenceBG from "../Assets/appleanimation.webp";
 import thinkWithoutLimitsImage from "../Assets/cropped-thinkwithoutlimits.png";
+import asmsIcon from "../Assets/icon.svg";
+import websocketIcon from "../Assets/websocket-icon.svg";
 import { BsGithub } from "react-icons/bs";
 
 const Projects = [
   {
+    id: "twl",
+    shortName: "TWL",
+    icon: thinkWithoutLimitsImage,
     title: "Think Without Limits",
     image: thinkWithoutLimitsImage,
     timeline: "2026 - now",
@@ -21,6 +26,9 @@ const Projects = [
     ],
   },
   {
+    id: "asms",
+    shortName: "ASMS",
+    icon: asmsIcon,
     title:
       "Apartments & Society Management Software",
     image: asmsProjectBG,
@@ -44,6 +52,9 @@ const Projects = [
     ],
   },
   {
+    id: "websocket",
+    shortName: "WebSocket",
+    icon: websocketIcon,
     title: "WEB SOCKET BASED PROJECT",
     image: AppleIntelligenceBG,
     timeline: "past project",
